@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Blog Website</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Highlight.js theme -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+</head>
+<body>
+
+<header>
+    <h1>My Blog</h1>
+    <input type="text" id="searchInput" placeholder="Search posts..." oninput="searchPosts()">
+</header>
+
+<nav class="lang-nav">
+    <button data-lang="all" onclick="filterByLanguage('all')" class="active">All</button>
+    <button data-lang="c" onclick="filterByLanguage('c')">C</button>
+    <button data-lang="java" onclick="filterByLanguage('java')">Java</button>
+    <button data-lang="python" onclick="filterByLanguage('python')">Python</button>
+</nav>
+
+<main>
+    <div id="postsContainer" class="posts"></div>
+</main>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDate"></p>
+        <p id="modalContent"></p>
+        <div id="codeWrapper" style="display:none">
+            <div class="code-header">
+                <button id="copyBtn" class="copy-btn" onclick="copyCode()">Copy</button>
+            </div>
+            <pre><code id="modalCode" class="code-block"></code></pre>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<!-- Highlight.js (loaded before our script so hljs is available) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+</body>
+</html>
